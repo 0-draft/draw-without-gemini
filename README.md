@@ -1,0 +1,55 @@
+# Draw without Gemini
+
+**English** | [日本語](README.ja.md)
+
+How to keep making project logos and README illustrations after cancelling a paid Gemini plan. Researched on 2026-12-24.
+
+## Short answer
+
+**You don't need another subscription.** Pick the tool by the job and it costs next to nothing.
+
+| Job | How | Cost |
+| --- | --- | --- |
+| Line-art marks and icons | Have Claude Code write the SVG directly | Nothing extra |
+| Illustrations, headers, complex marks | The free tier of [Google Flow](https://flow.google.com/) (20 Nano Banana 3 images a day) | Free |
+| Scripted generation, real transparency or SVG | `gemini-nano-banana-3` on the Gemini API | About $0.034 per image, prepaid from $5 |
+| Images that must stay on your machine, or unlimited tries | mflux with FLUX.2 klein 4B, run locally | Free; speed and quality not measured |
+
+- After you cancel, the paid limits last until the end of the billing period. Only those limits go away: Nano Banana itself still works on the free tier and through the API.
+- ChatGPT Plus (¥3,000 a month in Japan) isn't worth it for images alone. If you also want it for Codex, `$imagegen` comes with it.
+- Don't make logos on Recraft's free plan. Recraft owns those images and they aren't licensed for commercial use.
+
+## What I tried
+
+**An SVG written by Claude**: [`samples/claude-code-envelope.svg`](samples/claude-code-envelope.svg). It follows the style of an existing set of marks: a hand-drawn `#121214` line and one orange `#FF5B14` square. The colours are exact, the background is transparent and the file is under 1 KB.
+
+<img src="samples/claude-code-envelope.svg" width="160" alt="Line drawing of an envelope sealed with an orange square">
+
+**Existing PNGs turned into SVG**: I ran 14 marks made with Gemini, 256 px each, through `trace_mark.py`. By eye, all 14 are almost indistinguishable from the originals, and only the two specified colours remain. The pixel error (RMSE) is 1.8 to 3.7%.
+
+**Not tried**: Google Flow (needs a login), live Gemini API calls (need a key and payment), and local generation (the model download was too slow to finish). Judge the image quality yourself before you commit to one.
+
+## Scripts
+
+```bash
+# Turn a two-colour line PNG into a transparent SVG with exact hex colours
+uv run scripts/trace_mark.py mark.png mark.svg
+
+# Generate with the Gemini API. --dry-run prints the request and sends nothing
+export GEMINI_API_KEY=...
+uv run scripts/generate.py "prompt" -o mark.png --ref a.png --ref b.png --transparent
+uv run scripts/generate.py "prompt" -o mark.svg
+```
+
+`generate.py` follows the official docs and has been tested against a local stub server, not yet against the real API.
+
+## Details
+
+- [docs/services.md](docs/services.md): what survives the cancellation, and how the apps and subscriptions compare
+- [docs/api.md](docs/api.md): API prices, features and shutdown dates
+- [docs/local.md](docs/local.md): what runs on an M1 with 16 GB
+- Prices and limits change quickly. Check the linked official page before you pay.
+
+## License
+
+Code is [MIT](LICENSE). Text and images are [CC BY 4.0](LICENSE-CONTENT).
