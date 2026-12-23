@@ -6,21 +6,26 @@ Researched on 2026-12-24 for a Mac with a base M1 and 16 GB of memory. Facts com
 
 ## Speed
 
-**The speed of klein 4B on a base M1 with 16 GB is unmeasured.** I found no published figure, and my own attempt stopped at the download: the connection to Hugging Face was too slow to fetch 4.6 GB. These are the closest measurements. They don't convert to an M1 figure.
+**103 seconds per image** on a base M1 with 16 GB, model loading included. That is one run on 2026-12-24 with mflux 0.25.0 and FLUX.2 klein 4B q4, at 1024 px and 4 steps. The 4 steps took 84 seconds. Peak MLX memory was 3.7 GB and the peak footprint of the whole process was 7.2 GB.
+
+<img src="../samples/local-klein-4b.jpg" width="240" alt="Locally generated pigeon with two objects in its beak and a black plug for a tail">
+
+This is the pigeon prompt from [pop-logo.md](pop-logo.md), slightly shortened. The line is lively, but the model missed the instructions: the crayon became two objects, the plug is black instead of yellow and the cord has no loop. Nano Banana 3 got all three right. Use the local model for loose drafts, not for a logo with exact requirements.
+
+```bash
+uv tool install --upgrade mflux
+mflux-generate-flux2 --model mflux-community/flux2-klein-4b-mflux-q4 --base-model flux2-klein-4b \
+  --prompt "..." --steps 4 --width 1024 --height 1024 --seed 42 --compute-precision float16 --output out.png
+```
+
+The first run downloads about 4.6 GB. Hugging Face was very slow here, so I fetched [the same model's 4-bit version from ModelScope](https://modelscope.cn/models/mlx-community/FLUX.2-klein-4B-4bit) and passed the folder to `--model`. To use reference images, run `mflux-generate-flux2-edit` with `--image-paths` (not tried).
+
+Measurements by others:
 
 | Machine | Setup | Time per image |
 | --- | --- | --- |
 | [M3 16 GB](https://github.com/Matthew-Nelson/darkroom-mcp/pull/21) | klein 4B, 1024 px, ComfyUI | 70 to 83 s |
 | [M1 Max 64 GB](https://github.com/mflux-community/mflux/issues/817) | klein 4B q4, 1024 px, mflux | 24 to 31 s |
-| [M1 Air 16 GB](https://github.com/leejet/stable-diffusion.cpp/issues/1145) | Z-Image Q3, resolution not stated, sd.cpp | About 100 s |
-
-To try it, run the following. Each flag is in the official docs, but I haven't run this combination. The first run downloads about 4.6 GB.
-
-```bash
-uv tool install --upgrade mflux
-mflux-generate-flux2-edit --model flux2-klein-4b --image-paths ref1.png ref2.png \
-  --prompt "..." --steps 4 --width 1024 --height 1024 --seed 42 -q 4 --compute-precision float16
-```
 
 ## Tools
 

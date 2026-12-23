@@ -6,21 +6,26 @@
 
 ## 速度
 
-**無印 M1 / 16GB での klein 4B の速度は未計測。** 公開された計測も見つからず、自分で測ろうとしたが、モデル配布元 (Hugging Face) からの回線が遅く 4.6GB を落とせなかった。近い条件の計測は次のとおりで、M1 の値に換算はできない。
+**無印 M1 / 16GB で 1 枚 103 秒** (モデルの読み込み込み)。2026-12-24 に mflux 0.25.0 と FLUX.2 klein 4B q4 で、1024px、4 ステップを 1 回測った値。うち 4 ステップの生成が 84 秒。メモリは MLX のピークが 3.7GB、プロセス全体のピークが 7.2GB。
+
+<img src="../samples/local-klein-4b.jpg" width="240" alt="ローカルで生成したハト。くちばしに 2 つの物をくわえ、しっぽが黒いプラグになっている">
+
+[pop-logo.ja.md](pop-logo.ja.md) のハトのプロンプトを少し縮めて使った。線には味があるが、指示を外している。クレヨンは 2 本になり、黄色のはずのプラグは黒く、コードの輪もない。Nano Banana 3 は 3 つとも守った。ローカルは大まかなラフ向きで、細かい指定のあるロゴには向かない。
+
+```bash
+uv tool install --upgrade mflux
+mflux-generate-flux2 --model mflux-community/flux2-klein-4b-mflux-q4 --base-model flux2-klein-4b \
+  --prompt "..." --steps 4 --width 1024 --height 1024 --seed 42 --compute-precision float16 --output out.png
+```
+
+初回に約 4.6GB を落とす。Hugging Face がとても遅かったので、[ModelScope にある同じモデルの 4bit 版](https://modelscope.cn/models/mlx-community/FLUX.2-klein-4B-4bit) を落とし、そのフォルダを `--model` に渡した。参照画像を使うなら `mflux-generate-flux2-edit` に `--image-paths` を付ける (未実行)。
+
+ほかの人の計測:
 
 | 機種 | 条件 | 1 枚の時間 |
 | --- | --- | --- |
 | [M3 16GB](https://github.com/Matthew-Nelson/darkroom-mcp/pull/21) | klein 4B、1024px、ComfyUI | 70〜83 秒 |
 | [M1 Max 64GB](https://github.com/mflux-community/mflux/issues/817) | klein 4B q4、1024px、mflux | 24〜31 秒 |
-| [M1 Air 16GB](https://github.com/leejet/stable-diffusion.cpp/issues/1145) | Z-Image Q3、解像度不明、sd.cpp | 約 100 秒 |
-
-試すときのコマンド (フラグは公式ドキュメントにあるもの、この組み合わせは未実行)。初回に約 4.6GB を落とす。
-
-```bash
-uv tool install --upgrade mflux
-mflux-generate-flux2-edit --model flux2-klein-4b --image-paths ref1.png ref2.png \
-  --prompt "..." --steps 4 --width 1024 --height 1024 --seed 42 -q 4 --compute-precision float16
-```
 
 ## 使うもの
 

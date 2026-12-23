@@ -13,7 +13,7 @@ How to keep making project logos and README illustrations after cancelling a pai
 | Line-art marks and icons | Have Claude Code write the SVG directly | Nothing extra |
 | Pop illustrated logos, headers, drawings | The free tier of [Google Flow](https://flow.google.com/) (20 Nano Banana 3 images a day). [Step-by-step guide](docs/pop-logo.md) | Free |
 | Scripted generation, real transparency or SVG | `gemini-nano-banana-3` on the Gemini API | About $0.034 per image, prepaid from $5 |
-| Images that must stay on your machine, or unlimited tries | mflux with FLUX.2 klein 4B, run locally | Free; speed and quality not measured |
+| Images that must stay on your machine, or unlimited tries | mflux with FLUX.2 klein 4B, run locally | Free; 103 s per image on a base M1, and it follows instructions less closely |
 
 - After you cancel, the paid limits last until the end of the billing period. Only those limits go away: Nano Banana itself still works on the free tier and through the API.
 - ChatGPT Plus (¥3,000 a month in Japan) isn't worth it for images alone. If you also want it for Codex, `$imagegen` comes with it.
@@ -27,7 +27,11 @@ How to keep making project logos and README illustrations after cancelling a pai
 
 **Existing PNGs turned into SVG**: I ran 14 marks made with Gemini, 256 px each, through `trace_mark.py`. By eye, all 14 are almost indistinguishable from the originals, and only the two specified colours remain. The pixel error (RMSE) is 1.8 to 3.7%.
 
-**Not tried**: Google Flow (needs a login), live Gemini API calls (need a key and payment), and local generation (the model download was too slow to finish). Judge the image quality yourself before you commit to one.
+**A pop logo in Google Flow**: Nano Banana 3 followed the prompt in [docs/pop-logo.md](docs/pop-logo.md) closely, down to the hanging yellow plug. This was on a paid plan that hadn't run out yet, so the free limits come from the official page, not from use.
+
+**Local generation**: 103 seconds per image on a base M1, with several instructions missed. See [docs/local.md](docs/local.md).
+
+**Not tried**: live Gemini API calls, which need a key and payment.
 
 ## Scripts
 
