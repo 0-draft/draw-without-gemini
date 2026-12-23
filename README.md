@@ -11,7 +11,7 @@ How to keep making project logos and README illustrations after cancelling a pai
 | Job | How | Cost |
 | --- | --- | --- |
 | Line-art marks and icons | Have Claude Code write the SVG directly | Nothing extra |
-| Illustrations, headers, complex marks | The free tier of [Google Flow](https://flow.google.com/) (20 Nano Banana 3 images a day) | Free |
+| Pop illustrated logos, headers, drawings | The free tier of [Google Flow](https://flow.google.com/) (20 Nano Banana 3 images a day). [Step-by-step guide](docs/pop-logo.md) | Free |
 | Scripted generation, real transparency or SVG | `gemini-nano-banana-3` on the Gemini API | About $0.034 per image, prepaid from $5 |
 | Images that must stay on your machine, or unlimited tries | mflux with FLUX.2 klein 4B, run locally | Free; speed and quality not measured |
 
@@ -39,12 +39,16 @@ uv run scripts/trace_mark.py mark.png mark.svg
 export GEMINI_API_KEY=...
 uv run scripts/generate.py "prompt" -o mark.png --ref a.png --ref b.png --transparent
 uv run scripts/generate.py "prompt" -o mark.svg
+
+# Check the transparency of a finished logo and write every size
+scripts/finish_logo.sh downloaded.png out/logo
 ```
 
 `generate.py` follows the official docs and has been tested against a local stub server, not yet against the real API.
 
 ## Details
 
+- [docs/pop-logo.md](docs/pop-logo.md): making a pop illustrated logo in Flow, with finished prompts
 - [docs/services.md](docs/services.md): what survives the cancellation, and how the apps and subscriptions compare
 - [docs/api.md](docs/api.md): API prices, features and shutdown dates
 - [docs/local.md](docs/local.md): what runs on an M1 with 16 GB

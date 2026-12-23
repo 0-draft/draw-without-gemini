@@ -11,7 +11,7 @@
 | 作るもの | 方法 | 費用 |
 | --- | --- | --- |
 | 線画のマーク、アイコン | Claude Code に SVG を直接書かせる | 追加 0 円 |
-| 挿絵、ヘッダー、複雑なマーク | [Google Flow](https://flow.google.com/) の無料枠 (Nano Banana 3 が 20 枚/日) | 0 円 |
+| ポップなイラストのロゴ、ヘッダー、挿絵 | [Google Flow](https://flow.google.com/) の無料枠 (Nano Banana 3 が 20 枚/日)。[手順](docs/pop-logo.ja.md) | 0 円 |
 | スクリプトから自動で作る、本物の透過や SVG が要る | Gemini API の `gemini-nano-banana-3` | 1 枚 約 $0.034、前払い $5 から |
 | 外に出したくない、回数を気にせず試したい | ローカルの mflux + FLUX.2 klein 4B | 0 円。速度と画質は未計測 |
 
@@ -39,12 +39,16 @@ uv run scripts/trace_mark.py mark.png mark.svg
 export GEMINI_API_KEY=...
 uv run scripts/generate.py "prompt" -o mark.png --ref a.png --ref b.png --transparent
 uv run scripts/generate.py "prompt" -o mark.svg
+
+# 完成したロゴの透過を確かめ、各サイズを書き出す
+scripts/finish_logo.sh downloaded.png out/logo
 ```
 
 `generate.py` は公式ドキュメントの仕様に沿って書き、手元の疑似サーバーで動作を確かめた。本物の API ではまだ動かしていない。
 
 ## 詳細
 
+- [docs/pop-logo.ja.md](docs/pop-logo.ja.md): Flow でポップなロゴを作る手順と、完成済みのプロンプト
 - [docs/services.ja.md](docs/services.ja.md): 解約後に残るもの、アプリとサブスクの比較
 - [docs/api.ja.md](docs/api.ja.md): API の値段、機能、廃止予定
 - [docs/local.ja.md](docs/local.ja.md): M1 / 16GB で動くもの
