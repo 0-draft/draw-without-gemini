@@ -23,7 +23,7 @@
 
 **Claude が書いた SVG**: [`samples/claude-code-envelope.svg`](samples/claude-code-envelope.svg)。黒 `#121214` の手描き風の線とオレンジ `#FF5B14` の四角という既存マークの画風に合わせた。色は指定どおりで透過、サイズは 1KB 未満。
 
-<img src="samples/claude-code-envelope.svg" width="160" alt="オレンジの四角で封をした封筒の線画">
+<picture><source media="(prefers-color-scheme: dark)" srcset="samples/claude-code-envelope-dark.svg"><img src="samples/claude-code-envelope.svg" width="160" alt="オレンジの四角で封をした封筒の線画"></picture>
 
 **既存 PNG の SVG 化**: Gemini で作った 256px のマーク 14 個を `trace_mark.py` に通した。14 個とも目視で元絵とほぼ区別がつかず、色は指定の 2 色だけになった。画素の誤差 (RMSE) は 1.8〜3.7%。
 

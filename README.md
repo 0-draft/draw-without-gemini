@@ -23,7 +23,7 @@ How to keep making project logos and README illustrations after cancelling a pai
 
 **An SVG written by Claude**: [`samples/claude-code-envelope.svg`](samples/claude-code-envelope.svg). It follows the style of an existing set of marks: a hand-drawn `#121214` line and one orange `#FF5B14` square. The colours are exact, the background is transparent and the file is under 1 KB.
 
-<img src="samples/claude-code-envelope.svg" width="160" alt="Line drawing of an envelope sealed with an orange square">
+<picture><source media="(prefers-color-scheme: dark)" srcset="samples/claude-code-envelope-dark.svg"><img src="samples/claude-code-envelope.svg" width="160" alt="Line drawing of an envelope sealed with an orange square"></picture>
 
 **Existing PNGs turned into SVG**: I ran 14 marks made with Gemini, 256 px each, through `trace_mark.py`. By eye, all 14 are almost indistinguishable from the originals, and only the two specified colours remain. The pixel error (RMSE) is 1.8 to 3.7%.
 
