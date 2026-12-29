@@ -6,7 +6,7 @@
 
 ## 結論
 
-**新しいサブスクは要らない。** 用途で使い分ければ、ほぼ 0 円で続けられる。
+新しいサブスクは要らない。用途ごとに、無料かほぼ無料の方法がある。
 
 | 作るもの | 方法 | 費用 |
 | --- | --- | --- |
@@ -21,17 +21,17 @@
 
 ## 試した結果
 
-**Claude が書いた SVG**: [`samples/claude-code-envelope.svg`](samples/claude-code-envelope.svg)。黒 `#121214` の手描き風の線とオレンジ `#FF5B14` の四角という既存マークの画風に合わせた。色は指定どおりで透過、サイズは 1KB 未満。
+Claude に [`samples/claude-code-envelope.svg`](samples/claude-code-envelope.svg) を書かせた。黒 `#121214` の手描き風の線とオレンジ `#FF5B14` の四角という既存マークの画風に合わせた。色は指定どおりで透過、サイズは 1KB 未満。
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="samples/claude-code-envelope-dark.svg"><img src="samples/claude-code-envelope.svg" width="160" alt="オレンジの四角で封をした封筒の線画"></picture>
 
-**既存 PNG の SVG 化**: Gemini で作った 256px のマーク 14 個を `trace_mark.py` に通した。14 個とも目視で元絵とほぼ区別がつかず、色は指定の 2 色だけになった。画素の誤差 (RMSE) は 1.8〜3.7%。
+Gemini で作った 256px のマーク 14 個を、`trace_mark.py` で SVG にした。14 個とも目視で元絵とほぼ区別がつかず、色は指定の 2 色だけになった。画素の誤差 (RMSE) は 1.8〜3.7%。
 
-**Google Flow でポップなロゴ**: [docs/pop-logo.ja.md](docs/pop-logo.ja.md) のプロンプトで、Nano Banana 3 はぶら下がった黄色いプラグまで指示どおりに描いた。期限が残っている有料プランで試したので、無料枠の枚数は公式ページの値であり、使って確かめたものではない。
+Google Flow では、[docs/pop-logo.ja.md](docs/pop-logo.ja.md) のプロンプトで、Nano Banana 3 はぶら下がった黄色いプラグまで指示どおりに描いた。期限が残っている有料プランで試したので、無料枠の枚数は公式ページの値であり、使って確かめたものではない。
 
-**ローカル生成**: 無印 M1 で 1 枚 103 秒。指示をいくつか外した。[docs/local.ja.md](docs/local.ja.md) を参照。
+ローカル生成は、無印 M1 で 1 枚 103 秒かかり、指示をいくつか外した。[docs/local.ja.md](docs/local.ja.md) を参照。
 
-**試していないもの**: Gemini API の本番呼び出し (キーと課金が要る)。
+Gemini API の本番呼び出しは、キーと課金が要るので試していない。
 
 ## スクリプト
 
@@ -56,7 +56,8 @@ scripts/finish_logo.sh downloaded.png out/logo
 - [docs/services.ja.md](docs/services.ja.md): 解約後に残るもの、アプリとサブスクの比較
 - [docs/api.ja.md](docs/api.ja.md): API の値段、機能、廃止予定
 - [docs/local.ja.md](docs/local.ja.md): M1 / 16GB で動くもの
-- 値段と上限はすぐ変わる。申し込む前に、リンク先の公式ページで確認する。
+
+値段と上限はすぐ変わる。申し込む前に、リンク先の公式ページで確認する。
 
 ## ライセンス
 
