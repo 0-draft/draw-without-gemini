@@ -1,12 +1,14 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/draw-without-gemini-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/draw-without-gemini-light.png" width="96"></picture>
+
 # Draw without Gemini
 
 **English** | [日本語](README.ja.md)
 
-How to keep making project logos and README illustrations after cancelling a paid Gemini plan. Researched on 2026-12-24.
+Notes on making project logos and README illustrations after cancelling a paid Gemini plan. Researched on 2026-12-24.
 
 ## Short answer
 
-**You don't need another subscription.** Pick the tool by the job and it costs next to nothing.
+You don't need another subscription. Each job has a free or nearly free tool:
 
 | Job | How | Cost |
 | --- | --- | --- |
@@ -21,17 +23,17 @@ How to keep making project logos and README illustrations after cancelling a pai
 
 ## What I tried
 
-**An SVG written by Claude**: [`samples/claude-code-envelope.svg`](samples/claude-code-envelope.svg). It follows the style of an existing set of marks: a hand-drawn `#121214` line and one orange `#FF5B14` square. The colours are exact, the background is transparent and the file is under 1 KB.
+Claude wrote [`samples/claude-code-envelope.svg`](samples/claude-code-envelope.svg). It follows the style of an existing set of marks: a hand-drawn `#121214` line and one orange `#FF5B14` square. The colours are exact, the background is transparent and the file is under 1 KB.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="samples/claude-code-envelope-dark.svg"><img src="samples/claude-code-envelope.svg" width="160" alt="Line drawing of an envelope sealed with an orange square"></picture>
 
-**Existing PNGs turned into SVG**: I ran 14 marks made with Gemini, 256 px each, through `trace_mark.py`. By eye, all 14 are almost indistinguishable from the originals, and only the two specified colours remain. The pixel error (RMSE) is 1.8 to 3.7%.
+I turned 14 existing Gemini marks, 256 px each, into SVG with `trace_mark.py`. By eye, all 14 are almost indistinguishable from the originals, and only the two specified colours remain. The pixel error (RMSE) is 1.8 to 3.7%.
 
-**A pop logo in Google Flow**: Nano Banana 3 followed the prompt in [docs/pop-logo.md](docs/pop-logo.md) closely, down to the hanging yellow plug. This was on a paid plan that hadn't run out yet, so the free limits come from the official page, not from use.
+In Google Flow, Nano Banana 3 followed the prompt in [docs/pop-logo.md](docs/pop-logo.md) closely, down to the hanging yellow plug. This was on a paid plan that hadn't run out yet, so the free limits come from the official page, not from use.
 
-**Local generation**: 103 seconds per image on a base M1, with several instructions missed. See [docs/local.md](docs/local.md).
+Local generation took 103 seconds per image on a base M1 and missed several instructions. See [docs/local.md](docs/local.md).
 
-**Not tried**: live Gemini API calls, which need a key and payment.
+I have not tried live Gemini API calls, which need a key and payment.
 
 ## Scripts
 
@@ -56,7 +58,8 @@ scripts/finish_logo.sh downloaded.png out/logo
 - [docs/services.md](docs/services.md): what survives the cancellation, and how the apps and subscriptions compare
 - [docs/api.md](docs/api.md): API prices, features and shutdown dates
 - [docs/local.md](docs/local.md): what runs on an M1 with 16 GB
-- Prices and limits change quickly. Check the linked official page before you pay.
+
+Prices and limits change quickly. Check the linked official page before you pay.
 
 ## License
 
