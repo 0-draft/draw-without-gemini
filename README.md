@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/draw-without-gemini-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/draw-without-gemini-light.png" width="96"></picture>
+
 # Draw without Gemini
 
 **English** | [日本語](README.ja.md)
