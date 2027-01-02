@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/draw-without-gemini-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/draw-without-gemini-light.png" width="150" align="right"></picture>
+<img src="assets/logo.png" alt="A grumpy pigeon with a red crayon in its beak and an unplugged power cord for a tail" width="150" align="right">
 
 # Draw without Gemini
 
